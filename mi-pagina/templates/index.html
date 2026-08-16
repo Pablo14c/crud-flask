@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>CRUD Simple</title>
+    <!-- Aquí vinculamos los estilos CSS que están dentro de la carpeta static/css -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/estilos.css') }}">
+</head>
+<body>
+    <h2>Mi Lista de Tareas (CRUD Simple)</h2>
+
+    <!-- Formulario para enviar una nueva tarea a la ruta /agregar -->
+    <form action="/agregar" method="POST">
+        <input type="text" name="tarea" placeholder="Escribe una tarea..." required>
+        <button type="submit">Guardar</button>
+    </form>
+
+    <br>
+
+    <!-- Lista que recorre las tareas enviadas desde Python -->
+    <ul>
+        {% for t in lista %}
+            <li>
+                {{ t }} 
+                <a href="/eliminar/{{ loop.index0 }}">[X] Eliminar</a>
+            </li>
+        {% endfor %}
+    </ul>
+</body>
+</html>
